@@ -24,19 +24,18 @@ If you don't want to install jbang, this repository already ships [`gg.cmd`](htt
 - Linux/macOS: `sh ./gg.cmd jbang do@koppor/magic-merge-commit <pr-number>`
 - Windows: `.\gg.cmd jbang do@koppor/magic-merge-commit <pr-number>`
 
-## Use as a Claude Code skill
+## Use as an agent skill
 
-This repository is also a [Claude Code plugin](https://docs.claude.com/en/docs/claude-code/plugins).
-Install it so Claude runs the tool for you when it detects a squash-merge conflict:
+The skill for Claude Code and other agents lives in
+[koppor-skills](https://github.com/koppor/koppor-skills/blob/main/skills/git/magic-merge-commit/SKILL.md).
+Install it with:
 
 ```terminal
-/plugin marketplace add koppor/magic-merge-commit
-/plugin install magic-merge-commit@magic-merge-commit
+npx skills add koppor/koppor-skills
 ```
 
-The skill still requires `jbang` (or `gg.cmd`) and a `GITHUB_TOKEN` environment
-variable on your machine — it tells Claude *when* and *how* to invoke the tool,
-it does not bundle the tool itself.
+The skill tells the agent *when* and *how* to run the tool; it still needs `jbang` (or
+`gg.cmd`) and a `GITHUB_TOKEN` on your machine.
 
 ## Step-by-step description of the scenario
 
